@@ -102,9 +102,13 @@ def write(path, content):
         content = cta_components(inline_brand(content))
         relative = path.relative_to(SITE)
         root = '../' * len(relative.parts[:-1])
+        is_signup_page = relative.as_posix() in ('index.html', 'kaluga/index.html', 'troitsk/index.html')
+        if is_signup_page:
+            print_mode = r"""<script>if(/^\?(?:b1|l2|c3)$/.test(location.search))document.documentElement.setAttribute('data-print-lead','');</script>"""
+            content = content.replace('<head>', '<head>\n' + print_mode, 1)
         if 'tz-cta--' in content:
             content = content.replace('</head>', '<link rel="stylesheet" href="' + root + 'cta.css">\n</head>')
-        if relative.as_posix() in ('index.html', 'kaluga/index.html', 'troitsk/index.html', 'documents/index.html'):
+        if is_signup_page or relative.as_posix() == 'documents/index.html':
             content = content.replace('</head>', '<link rel="stylesheet" href="' + root + 'typography.css">\n</head>')
         head, separator, body = content.partition('</head>')
         for old_base in ('https://tzvuka.ru', 'https://killreal2227.github.io/tochka_zvuka'):

@@ -16,7 +16,7 @@
 .sheet #submitBtn:hover i{background:var(--cream);color:var(--ink)}
 .modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(26,26,26,.74);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .modal.open{opacity:1;visibility:visible}
-[data-print-lead] .home-page > :is(header,main,footer,.skip-link),
+[data-print-lead] body > :is(header,main,footer,.skip-link,.lesson-nudge,.stick),
 [data-print-lead] #leadModal :is(.lead-close,.success-confirm) { display:none!important; }
 .sheet{position:relative;width:min(860px,100%);max-height:calc(100svh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);background:var(--cream);transform:translateY(24px);transition:transform .5s var(--ease),--accent .15s ease-in-out,--accent-on .15s ease-in-out}
 .modal.open .sheet{transform:none}

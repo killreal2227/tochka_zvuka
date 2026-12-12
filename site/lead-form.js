@@ -304,5 +304,13 @@ maskPhone(phone);
   }
 
   // Printed materials share the standard form and keep distinct entry URLs.
-  if(standalone)open();
+  if(standalone){
+    const policy=$('.lead-reassurance');
+    const url=new URL(policy.href);
+    const code=location.search.slice(1);
+    url.searchParams.set('form',pageCity? pageCity+'-'+code : code);
+    policy.href=url.href;
+    policy.removeAttribute('target');
+    open();
+  }
 })();

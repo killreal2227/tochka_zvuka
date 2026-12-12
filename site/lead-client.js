@@ -36,7 +36,7 @@ window.TZ_LEADS=Object.assign({
   host=document.createElement('div');host.className='lead-smartcaptcha';host.setAttribute('aria-label','Проверка безопасности');
   const status=document.getElementById('leadStatus');status.before(host);
   widget=api.render(host,{
-   sitekey:window.TZ_LEADS.siteKey,invisible:true,hl:'ru',shieldPosition:'bottom-left',hideShield:false,
+   sitekey:window.TZ_LEADS.siteKey,invisible:true,hl:'ru',hideShield:true,
    callback:token=>{if(typeof token==='string'&&token.length)settle(null,token);else settle(fail('Проверка не пройдена. Попробуйте ещё раз.'));layout();}
   });
   for(const event of ['network-error','javascript-error','token-expired']){

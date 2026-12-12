@@ -167,6 +167,18 @@ body[data-city] #dirs .card[data-disclosure]:is(:hover,:focus-visible) .desc {
   white-space:normal;
 }
 
+.lead-modal .sheet #leadForm .captcha-notice {
+  margin:12px 0 0;
+  color:var(--ink);
+  font-size:var(--type-detail);
+  line-height:var(--leading-detail);
+}
+
+.lead-modal .sheet #leadForm .captcha-notice a {
+  color:inherit;
+  text-decoration:underline;
+}
+
 .lead-modal .sheet #contactFields input,
 [data-scaled-phone] .lead-modal .sheet #contactFields input {
   font-size:var(--type-body)!important;

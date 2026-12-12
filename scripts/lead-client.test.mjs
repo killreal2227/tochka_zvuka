@@ -28,7 +28,7 @@ test('client sends public payload with token, omits credentials and demands pers
  assert.equal(r.saved,true);assert.equal(s.calls.length,1);
  assert.equal(s.calls[0].url,'https://fixture.apigw.yandexcloud.net/public/lead');
  assert.equal(JSON.parse(s.calls[0].init.body).captchaToken,'fixture-proof');assert.equal(s.calls[0].init.credentials,'omit');
- assert.equal(s.getOptions().invisible,true);assert.equal(s.getOptions().hideShield,false);
+ assert.equal(s.getOptions().invisible,true);assert.equal(s.getOptions().hideShield,true);
 });
 test('unconfirmed, malformed, server and network errors never produce success and retain requestId',async()=>{
  for(const config of [{confirmation:false},{result:{ok:true,saved:true,requestId:'wrong',leadId:'x'}},{result:{ok:true,saved:true,leadId:'x'}},{result:{ok:true}},{status:403},{status:429},{status:500},{network:true}]){
