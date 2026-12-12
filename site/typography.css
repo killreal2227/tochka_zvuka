@@ -1,0 +1,186 @@
+/* Stepoint brand book, page 11. Mobile values adapt the same text roles. */
+:root {
+  --type-display:56px;
+  --leading-display:64px;
+  --type-section:32px;
+  --leading-section:40px;
+  --type-subhead:26px;
+  --leading-subhead:32px;
+  --type-body:22px;
+  --leading-body:28px;
+  --type-detail:14px;
+  --leading-detail:18px;
+}
+
+@media (max-width:760px), (pointer:coarse) and (orientation:landscape) and (max-height:650px) {
+  :root {
+    --type-display:calc(36px * var(--touch-ui-factor,1));
+    --leading-display:calc(42px * var(--touch-ui-factor,1));
+    --type-section:calc(28px * var(--touch-ui-factor,1));
+    --leading-section:calc(34px * var(--touch-ui-factor,1));
+    --type-subhead:calc(22px * var(--touch-ui-factor,1));
+    --leading-subhead:calc(28px * var(--touch-ui-factor,1));
+    --type-body:calc(18px * var(--touch-ui-factor,1));
+    --leading-body:calc(24px * var(--touch-ui-factor,1));
+    --type-detail:calc(14px * var(--touch-ui-factor,1));
+    --leading-detail:calc(18px * var(--touch-ui-factor,1));
+  }
+}
+
+:is(.home-page,[data-city],.documents-page) {
+  --brand-font:Architexture,Montserrat,Arial,sans-serif;
+  font-family:var(--brand-font);
+  font-weight:400;
+  font-synthesis:none;
+}
+
+body.home-page .intro-copy #home-title,
+body[data-city] .hero h1 {
+  font-size:var(--type-display);
+  line-height:var(--leading-display);
+  letter-spacing:-.04em;
+}
+
+body[data-city] .hero h1 .ln:nth-child(3) {
+  margin-top:.14em;
+}
+
+body.home-page .home-gateway .choice-heading h2,
+[data-scaled-phone] body.home-page .home-gateway .choice-heading h2,
+body[data-city] :is(#dirs,#env,#how,#join) .h2,
+body[data-city]:not(.measure-module-baseline) #join .h2,
+body[data-city] #how .step .n,
+body[data-city]:not(.measure-module-baseline) #how .step .n,
+.lead-modal .sheet #leadTitle,
+.documents-page .legal-intro h1 {
+  font-size:var(--type-display);
+  line-height:var(--leading-display);
+  letter-spacing:-.035em;
+}
+
+.documents-page .legal-module h2,
+.lead-modal.is-success .sheet #doneText {
+  font-size:var(--type-section);
+  line-height:var(--leading-section);
+}
+
+body.home-page .city-line h3,
+body.home-page .city-line:is(:hover,:focus-visible) h3,
+body[data-city] #env .path h3,
+body[data-city] #how .step h3,
+body[data-city]:not(.measure-module-baseline) #how .step h3,
+.documents-page .legal-module h3,
+body[data-city] .lesson-nudge h2 {
+  font-size:var(--type-subhead);
+  line-height:var(--leading-subhead);
+}
+
+body.home-page .intro-copy .intro-description,
+body[data-city] .hero .lead,
+body[data-city] #dirs .sec-head > .lead,
+body[data-city] #env .path p,
+body[data-city] #how .step p,
+body[data-city]:not(.measure-module-baseline) #how .step p,
+body[data-city] #join .lead,
+.documents-page :is(.legal-intro > p,.legal-module p,.legal-module li,.legal-details),
+.documents-page .legal-module .legal-proprietor {
+  font-size:var(--type-body);
+  line-height:var(--leading-body);
+}
+
+body.home-page .city-line :is(.city-overline,p),
+body[data-city] main .kicker,
+body[data-city] #env .kicker,
+body[data-city] #join .kicker,
+body[data-city] #join .addr,
+body[data-city] #join .addr b,
+body[data-city] #join .addr span,
+body[data-city] #env .poster .tag,
+body[data-city] .hero-actions .link,
+body[data-city] .hero-actions .hero-direction-label,
+[data-scaled-phone] body[data-city] .hero-actions .hero-direction-label,
+body.home-page .home-header .home-branch .branch-btn,
+[data-scaled-phone] body.home-page .home-header .home-branch .branch-btn,
+body.home-page .home-branch-list small,
+body .skip-link,
+body.home-page .home-footer .footer-meta,
+body[data-city] .home-footer .footer-meta,
+[data-scaled-phone] body:is(.home-page,[data-city]) .home-footer .footer-meta,
+.documents-page :is(.legal-back,.legal-nav,.legal-footer,.legal-footer p),
+.lead-modal .sheet :is(.choice-name,.lead-consent,.lead-address,.form-status) {
+  font-size:var(--type-detail);
+  line-height:var(--leading-detail);
+}
+
+body:is(.home-page,[data-city]) .home-footer .footer-tagline,
+[data-scaled-phone] body:is(.home-page,[data-city]) .home-footer .footer-tagline {
+  font-size:var(--type-detail);
+  line-height:var(--leading-detail);
+}
+
+.lead-modal .sheet {
+  font-family:var(--brand-font);
+}
+
+body[data-city] #dirs .card[data-disclosure] .name {
+  font-size:var(--type-section)!important;
+  line-height:var(--leading-section)!important;
+}
+
+body[data-city] #dirs .card[data-disclosure] .desc,
+body[data-city] #dirs .card[data-disclosure]:is(:hover,:focus-visible) .desc {
+  font-size:var(--type-detail)!important;
+  line-height:var(--leading-detail)!important;
+}
+
+.lead-modal .sheet :is(.lead-branch-control,.lead-branch-list,.success-confirm,.lead-submit) {
+  font-size:var(--type-detail);
+  line-height:var(--leading-detail);
+}
+
+.lead-modal .sheet #leadForm .send :is(.lead-consent,.lead-address,.lead-consent a,.lead-address a),
+.lead-modal .sheet #leadForm .send :is(.lead-reassurance,.lead-address a) > span,
+.lead-modal .sheet #leadForm :is(#pickCap,#leadBranchLabel) {
+  font-size:var(--type-detail);
+  line-height:var(--leading-detail);
+}
+
+.lead-modal .sheet #leadForm :is(#directionTitle,#directionReset) {
+  font-size:var(--type-body);
+  line-height:var(--leading-body);
+}
+
+.lead-modal .sheet #leadForm .lead-reassurance > span {
+  white-space:normal;
+}
+
+.lead-modal .sheet #contactFields input,
+[data-scaled-phone] .lead-modal .sheet #contactFields input {
+  font-size:var(--type-body)!important;
+  line-height:var(--leading-body);
+}
+
+body.home-page .home-branch-list b {
+  font-size:var(--type-body);
+  line-height:var(--leading-body);
+  font-weight:400;
+}
+
+body[data-city] .hero .lead {
+  max-width:32ch;
+}
+
+body[data-city] #dirs .sec-head > .lead {
+  max-width:38ch;
+}
+
+@media (min-width:1001px) {
+  body[data-city] .hero > .stage { width:min(100%,600px); justify-self:center; }
+  body[data-city] #dirs .card[data-disclosure],
+  body[data-city] #dirs .card[data-disclosure]:hover { height:clamp(300px,24vw,350px); }
+}
+
+@media (max-width:680px) {
+  body[data-city] #dirs .card[data-disclosure],
+  body[data-city] #dirs .card[data-disclosure]:hover { height:clamp(220px,52vw,260px); }
+}

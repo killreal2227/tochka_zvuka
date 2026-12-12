@@ -301,4 +301,7 @@ maskPhone(phone);
     const start=field.selectionStart,end=field.selectionEnd;field.value=after;
     if(typeof start==='number')field.setSelectionRange(start,end);
   }
+
+  // Printed materials share the standard form and keep distinct entry URLs.
+  if(['?b1','?l2','?c3'].includes(location.search)&&document.body.classList.contains('home-page'))open();
 })();

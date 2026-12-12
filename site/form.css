@@ -77,7 +77,7 @@
 @keyframes ring-done{from{transform:scale(.29);opacity:.9}to{transform:none;opacity:0}}
 .done .rings b{position:absolute;inset:32px;border-radius:50%;background:var(--accent)}
 
-:root{--vocal:#F7C842;--guitar:#AC4053;--drums:#4758A4;--piano:#C6DEB8;--orange:#F98C3D;--blue:#51A2D9;--pink:#E7A1A1;--grey:#808080;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{--grey:#808080;--ease:cubic-bezier(.2,.7,.2,1)}
 .lead-modal[hidden]{display:none!important}.lead-modal{z-index:100;font-family:var(--brand-font);font-weight:400}
 .lead-modal h2,.lead-modal p,.lead-modal fieldset{margin-top:0}.lead-modal h2{font-weight:400}.lead-modal button,.lead-modal input,.lead-modal select{font:inherit;color:inherit}
 .lead-modal .btn{display:inline-flex;align-items:center;gap:24px;padding:8px 8px 8px 28px;border:0;border-radius:40px;font-size:17px;cursor:pointer;background:var(--accent);color:var(--accent-on)}
@@ -553,6 +553,9 @@
 .lead-modal .sheet #submitBtn,
 .lead-modal .sheet #submitBtn:hover,
 .lead-modal .sheet #submitBtn:focus-visible { color:var(--accent-on); }
+.lead-modal .sheet:is([data-dir="drums"],[data-dir="guitar"]) #leadTitle,
+.lead-modal .sheet:is([data-dir="drums"],[data-dir="guitar"]) #leadTitle em { color:var(--ink); }
+.lead-modal .sheet:is([data-dir="drums"],[data-dir="guitar"]) #submitBtn { --cta-text:var(--ink); }
 .lead-modal .sheet #submitBtn i,
 .lead-modal .sheet #submitBtn:hover i { background:var(--cream); color:var(--accent); }
 

@@ -4,7 +4,7 @@
       <path d="M0 67.5 Q60 37.5 120 67.5 T240 67.5" fill="none" stroke="#231300" stroke-width="2" opacity="0.2"/>
     </pattern>
   </defs>
-  <rect width="1920" height="1080" fill="#f98c3d"/>
+  <rect width="1920" height="1080" fill="#ff984b"/>
   <rect width="1920" height="1080" fill="url(#grid)"/>
   <circle cx="480" cy="270" r="80" fill="none" stroke="#231300" stroke-width="3" opacity="0.2"/>
   <circle cx="960" cy="540" r="120" fill="none" stroke="#231300" stroke-width="3" opacity="0.2"/>

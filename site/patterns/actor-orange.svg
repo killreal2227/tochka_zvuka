@@ -330,7 +330,7 @@
 </defs>
 <g>
 <g id="layer_1" data-name="Слой 1">
-<path transform="matrix(2.7777777,0,0,-2.7777777,0,3000)" d="M0 0H1920V1079.999H0Z" fill="#f98c3d"/>
+<path transform="matrix(2.7777777,0,0,-2.7777777,0,3000)" d="M0 0H1920V1079.999H0Z" fill="#ff984b"/>
 <g clip-path="url(#clip_1)">
 <g opacity=".199997">
 <g clip-path="url(#clip_2)">

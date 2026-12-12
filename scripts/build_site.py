@@ -45,7 +45,6 @@ def branch_directions(content):
         body = match[0]
         body = body.replace('<div class="grid"', '<div class="grid" data-interaction="disclosure"', 1)
         body = re.sub(r'(<span class="kicker">).*?(</span>)', lambda m: m[1] + 'НАПРАВЛЕНИЯ' + m[2], body, count=1)
-        body = re.sub(r'(<p class="lead rv d1">).*?(</p>)', lambda m: m[1] + 'Выбирай то, что откликается. В пути всегда можно сменить направление.' + m[2], body, count=1)
         def card(m):
             classes, direction, inner = m.groups()
             classes = ' ' + ' '.join(token for token in classes.split() if token != 'rv' and not re.fullmatch(r'd[1-5]', token))
@@ -67,7 +66,7 @@ def branch_environment(content):
     def section(match):
         body = match[0]
         body = re.sub(r'(<span class="kicker rv">).*?(</span>)', lambda m: m[1] + 'НЕ ТОЛЬКО УРОКИ' + m[2], body, count=1)
-        body = re.sub(r'(<h2 class="h2 rv d1">).*?(</h2>)', lambda m: m[1] + 'место для<br><em>большего.</em>' + m[2], body, count=1, flags=re.S)
+        body = re.sub(r'(<h2 class="h2 rv d1">).*?(</h2>)', lambda m: m[1] + 'Место для<br><em>большего.</em>' + m[2], body, count=1, flags=re.S)
         entries = [
             ('Открывай возможности', 'Здесь всегда есть пространство для новых идей, экспериментов и творческого развития.'),
             ('Будь частью среды', 'Место, где музыка объединяет людей и создаёт атмосферу, в которую хочется возвращаться.'),
@@ -82,7 +81,6 @@ def branch_how(content):
     def section(match):
         body = match[0]
         body = re.sub(r'(<span class="kicker rv">).*?(</span>)', lambda m: m[1] + 'КАК ЭТО РАБОТАЕТ' + m[2], body, count=1)
-        body = re.sub(r'(<h2 class="h2 rv d1">).*?(</h2>)', lambda m: m[1] + 'всё проще,<br><em>чем кажется.</em>' + m[2], body, count=1, flags=re.S)
         entries = [
             ('Оставляешь заявку', 'Удобный способ познакомиться с нами, задать вопросы и сделать первый шаг к занятиям.'),
             ('Выбираешь время', 'Подберём удобное время для первого урока, ответим на вопросы и расскажем, чего ожидать.'),
@@ -94,20 +92,20 @@ def branch_how(content):
     return re.sub(r'<section class="how" id="how">.*?</section>', section, content, count=1, flags=re.S)
 
 def inline_brand(content):
-    # Reuse the exact original paths without a cross-SVG use reference in the fixed header.
-    if 'href="#logo-full"' not in content:
-        return content
-    source = read('city.html')
-    symbol = re.search(r'<symbol id="logo-full"[^>]*>(.*?)</symbol>', source, re.S)[1]
-    inline = '<svg data-brand-logo viewBox="435 389 567 91" width="567" height="91" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false">' + symbol + '</svg>'
-    return re.sub(r'<svg\b[^>]*>\s*<use\b[^>]*href="#logo-full"[^>]*/>\s*</svg>', lambda _: inline, content)
+    def render(match):
+        filename = 'stepoint-logo-school.svg' if match[1] == 'school' else 'stepoint-logo.svg'
+        return read(filename).strip().replace('<svg ', '<svg data-brand-logo aria-hidden="true" focusable="false" ', 1).replace('\n', '')
+    return re.sub(r'<svg\b[^>]*>\s*<use\b[^>]*href="#logo-(full|school)"[^>]*/>\s*</svg>', render, content)
 
 def write(path, content):
     if path.suffix == '.html':
         content = cta_components(inline_brand(content))
+        relative = path.relative_to(SITE)
+        root = '../' * len(relative.parts[:-1])
         if 'tz-cta--' in content:
-            root = '../' * len(path.parent.relative_to(SITE).parts)
             content = content.replace('</head>', '<link rel="stylesheet" href="' + root + 'cta.css">\n</head>')
+        if relative.as_posix() in ('index.html', 'kaluga/index.html', 'troitsk/index.html', 'documents/index.html'):
+            content = content.replace('</head>', '<link rel="stylesheet" href="' + root + 'typography.css">\n</head>')
         head, separator, body = content.partition('</head>')
         for old_base in ('https://tzvuka.ru', 'https://killreal2227.github.io/tochka_zvuka'):
             head = head.replace(old_base + '/', PUBLIC_BASE_URL + '/')
@@ -116,7 +114,7 @@ def write(path, content):
             asset = (path.parent / match[2]).resolve()
             revision = hashlib.sha256(asset.read_bytes()).hexdigest()[:10]
             return f'{match[1]}{match[2]}?v={revision}"'
-        content = re.sub(r'((?:href|src)=")([^"?]*(?:scroll-reveal\.css|scroll-reveal\.js|legal\.css|documents\.js|cta\.css|experience\.css|responsive\.css|form\.css|home\.css|narrow-header\.css|troitsk-enrolment\.css|troitsk-enrolment\.js|troitsk-page\.js|home-motion\.js|home-branches\.js|lead-viewport\.js|lead-client\.js|lead-config\.js|lead-form\.js|city-ui\.css|city-ui\.js|direction-player\.js|direction-scroll\.js|button-labels\.js|viewport-scale\.js|icons/ic_[a-z]+\.svg))"', versioned, content)
+        content = re.sub(r'((?:href|src)=")([^"?]*(?:typography\.css|scroll-reveal\.css|scroll-reveal\.js|legal\.css|brand\.css|documents\.js|cta\.css|experience\.css|responsive\.css|form\.css|home\.css|narrow-header\.css|troitsk-enrolment\.css|troitsk-enrolment\.js|troitsk-page\.js|home-motion\.js|home-branches\.js|lead-viewport\.js|lead-client\.js|lead-config\.js|lead-form\.js|city-ui\.css|city-ui\.js|direction-player\.js|direction-scroll\.js|button-labels\.js|viewport-scale\.js|icons/ic_[a-z]+\.svg))"', versioned, content)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding='utf-8')
 
@@ -144,7 +142,6 @@ def build():
         source = re.sub(r'(<a class="link" href="#dirs">)([^<]+)(<svg)', lambda m: m[1] + '<span class="hero-direction-label">' + m[2] + '</span>' + m[3], source, count=1)
 
         source = source.replace('</head>', '<script src="../troitsk-page.js" defer></script>\n</head>')
-        source = re.sub(r'(<p class="lead hero-copy">).*?(</p>)', lambda m: m[1] + 'Музыка, сцена и люди, с которыми хочется пробовать новое. Для детей и взрослых — независимо от опыта. Без экзаменов и ожидания «подходящего момента».' + m[2], source, count=1, flags=re.S)
 
         source = re.sub(r'<span class="kicker hero-copy">.*?</span></span>', '<span class="kicker hero-copy">музыкальное пространство · <span class="hero-branch-line">филиал {{name}}</span></span>', source, count=1)
         source = source.replace('</head>', '<link rel="stylesheet" href="../troitsk-enrolment.css"><script src="../troitsk-enrolment.js" defer></script>\n</head>')
@@ -155,10 +152,9 @@ def build():
             page = page.replace('{{' + key + '}}', escape(value))
         write(SITE / slug / 'index.html', page)
     logo = re.search(r'<body[^>]*>\s*(<svg.*?</svg>)', template, re.S)[1]
-    pattern = (SITE / 'patterns' / 'home-orbits.svg').read_text(encoding='utf-8')
-    pattern = re.sub(r'<\?xml.*?\?>', '', pattern).strip()
-    # Distinct transparent home artwork; the form retains its original pattern.
-    home_template = read('home.html').replace('{{logo}}', logo).replace('{{home_pattern}}', pattern)
+    home_template = read('home.html').replace('{{logo}}', logo)
+    home_pattern = (SITE / 'patterns' / 'stepoint-diagonals.svg').read_text(encoding='utf-8').strip()
+    home_template = home_template.replace('{{home_pattern}}', home_pattern)
     # The original form uses the same arrow/close symbols on all pages.
     symbols = re.findall(r'<svg width="0".*?</svg>', template, re.S)
     if len(symbols)>1:
@@ -179,7 +175,7 @@ def build():
     for name, section in dict(privacy='privacy', consent='consent', details='details', requisites='details').items():
         for legacy, root in ((name + '/index.html', '../'), (name + '.html', '')):
             target = root + 'documents/#' + section
-            redirect = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Документы и реквизиты — Точка звука</title><link rel="canonical" href="' + PUBLIC_BASE_URL + '/documents/#' + section + '"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=' + target + '"></head><body><a href="' + target + '">Перейти к документу</a></body></html>'
+            redirect = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Документы и реквизиты — Stepoint</title><link rel="canonical" href="' + PUBLIC_BASE_URL + '/documents/#' + section + '"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=' + target + '"></head><body><a href="' + target + '">Перейти к документу</a></body></html>'
             write(SITE / legacy, redirect)
     urls = ['', 'troitsk/', 'kaluga/', 'documents/']
     write(SITE / 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{PUBLIC_BASE_URL}/{url}</loc></url>' for url in urls) + '</urlset>\n')

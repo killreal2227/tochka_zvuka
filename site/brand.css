@@ -1,0 +1,82 @@
+:root {
+  --vocal:#fbc746;
+  --guitar:#e45a53;
+  --drums:#748ff2;
+  --piano:#bbe2ad;
+  --orange:#ff984b;
+  --blue:#55b4ed;
+  --pink:#f5a9b8;
+}
+
+body.home-page .home-header .home-brand,
+body[data-city] #top .header-identity .brand {
+  --brand-logo-width:152px;
+  width:var(--brand-logo-width);
+  min-width:var(--brand-logo-width);
+  max-width:var(--brand-logo-width);
+  transform:none;
+}
+
+body[data-city]:has(> #top) {
+  --header-height:calc(260px * 240 / 567);
+}
+
+body[data-city] #top.top {
+  box-sizing:border-box;
+  padding:10px max(clamp(24px,5vw,72px),calc((100% - var(--header-content))/2)) 8px;
+}
+body.home-page .home-header .home-brand > svg[data-brand-logo],
+body[data-city] #top .header-identity .brand > svg[data-brand-logo] {
+  width:100%;
+  height:auto;
+  aspect-ratio:auto;
+}
+
+body.home-page .intro-copy #home-title,
+body[data-city] .hero h1 {
+  font-size:clamp(34px,5vw,56px);
+  line-height:1.14;
+}
+body.home-page .home-header .home-branch .branch-btn:not(:hover):not([aria-expanded=true]) {
+  background:var(--cream);
+}
+
+body[data-city] #dirs .card { --fg:var(--ink); }
+body[data-city] #dirs .card .name { color:var(--ink); }
+body[data-city] #dirs .card.actor .bg-clip { inset:0; }
+body[data-city] #dirs .card.actor::after { inset:0; }
+
+@media (max-width:1000px) {
+  body[data-city]:has(> #top) {
+    --header-height:calc(clamp(112px,calc(112px + (100vw - 320px) * .3),180px) * 240 / 567);
+  }
+  body[data-city] #top.top {
+    padding:2px clamp(12px,calc(12px + (100vw - 320px) * .04),24px) 0;
+  }
+  [data-scaled-phone] body[data-city]:has(> #top) {
+    --header-height:calc(60px * var(--touch-ui-factor));
+  }
+}
+
+@media (max-width:680px) {
+  body.home-page .home-header .home-brand,
+  body[data-city] #top .header-identity .brand { --brand-logo-width:130px; }
+  body.home-page > main { justify-content:center; min-height:0; }
+  body.home-page .home-gateway { padding-top:clamp(28px,6svh,64px); }
+  [data-scaled-phone] body.home-page .home-header .home-brand,
+  [data-scaled-phone] body[data-city] #top .header-identity .brand {
+    --brand-logo-width:calc(130px * var(--touch-ui-factor));
+  }
+}
+
+@media (orientation:landscape) and (max-height:650px) {
+  body.home-page .home-header .home-brand,
+  body[data-city] #top .header-identity .brand { --brand-logo-width:130px; }
+  body[data-city]:has(> #top),
+  [data-scaled-phone] body[data-city]:has(> #top) {
+    --header-height:54px;
+  }
+  body[data-city] #top.top {
+    padding:0 clamp(12px,3vw,36px);
+  }
+}

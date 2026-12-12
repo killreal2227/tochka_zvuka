@@ -16,6 +16,7 @@ function scene({ reduced = false, mobile = false } = {}) {
   const shape = node({ d: 'x', t: '11', p: '0' });
   const knob = node({ t: '5.2' });
   const svg = {
+    viewBox: { baseVal: { width: 800 } },
     querySelectorAll: s => s === '[data-f]' ? [line] : s === '[data-d]' ? [shape] : [knob],
     getScreenCTM() { reads++; return { a: 2 }; }
   };
@@ -64,11 +65,13 @@ test('every display frame updates motion at 60 and 120Hz on desktop and mobile w
 
 test('partial-circle turns are quarter turns separated by a pause',()=>{
   const s=scene();s.tick(0);
-  for(let t=100;t<=1000;t+=100)s.tick(t);
+  for(let t=100;t<=2900;t+=100)s.tick(t);
+  assert.equal(s.knob.style.transform,undefined);
+  for(let t=3000;t<=3100;t+=100)s.tick(t);
   assert.equal(s.knob.style.transform,'rotate(-90deg)');
-  for(let t=1100;t<=3000;t+=100)s.tick(t);
+  for(let t=3200;t<=12900;t+=100)s.tick(t);
   assert.equal(s.knob.style.transform,'rotate(-90deg)');
-  for(let t=3100;t<=3500;t+=100)s.tick(t);
+  for(let t=13000;t<=13200;t+=100)s.tick(t);
   assert.equal(s.knob.style.transform,'rotate(-180deg)');
 });
 

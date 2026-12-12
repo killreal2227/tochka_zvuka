@@ -5,7 +5,7 @@
       <path d="M0 70 Q50 50 100 70 T200 70" fill="none" stroke="#231300" stroke-width="2" opacity="0.12"/>
     </pattern>
   </defs>
-  <rect width="1920" height="1080" fill="#e7a1a1"/>
+  <rect width="1920" height="1080" fill="#f5a9b8"/>
   <rect width="1920" height="1080" fill="url(#waves)"/>
   <circle cx="400" cy="300" r="60" fill="none" stroke="#231300" stroke-width="2" opacity="0.2"/>
   <circle cx="1200" cy="600" r="90" fill="none" stroke="#231300" stroke-width="2" opacity="0.2"/>

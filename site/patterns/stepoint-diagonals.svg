@@ -1,0 +1,41 @@
+<svg class="stepoint-diagonals" xmlns="http://www.w3.org/2000/svg" viewBox="949.4 544.44 800 400" preserveAspectRatio="xMidYMid slice">
+  <!-- Bottom-right Diagonals composition from the Stepoint pattern sheet. -->
+  <style>
+    .stepoint-diagonals :is(.st1, .st6) { fill: none; }
+    .stepoint-diagonals .st1 { stroke: #9b3e47; }
+    .stepoint-diagonals :is(.st6, .st10) { stroke: #1a1a1a; }
+    .stepoint-diagonals :is(.st1, .st6, .st10) { stroke-width: 2; stroke-miterlimit: 12.3; }
+    .stepoint-diagonals :is(.st10, .st15) { fill: #1a1a1a; }
+    .stepoint-diagonals .st16 { fill: #9b3e47; }
+  </style>
+  <path class="st6" d="M1319.18,950.04c-.48-1.91-1.07-3.77-1.79-5.6-.8-2.08-1.74-4.11-2.82-6.08-4.68-8.58-11.82-15.92-20.62-21.34-8.79-5.42-19.24-8.91-30.55-9.78v37.2"/>
+  <path class="st1" d="M1249.21,544.44v24.54c-19.59-1.51-36.62-10.9-46.91-24.54-1.59-2.1-3.02-4.3-4.27-6.59-.58-1.07-1.13-2.16-1.63-3.27"/>
+  <path class="st16" d="M1464.23,544.44h62.25c-1.13,5.21-3.02,10.17-5.57,14.82-5.2,9.5-13.11,17.63-22.84,23.64-9.75,6-21.31,9.88-33.84,10.84v-49.3h0Z"/>
+  <path class="st10" d="M1458.49,544.44c-1.13,5.21-3.02,10.17-5.57,14.82-5.2,9.5-13.11,17.63-22.84,23.64-9.75,6-21.31,9.88-33.83,10.84v-49.3h62.24,0Z"/>
+  <polyline class="st6" points="1736.78 552.34 1560.72 728.41 1516.45 772.69"/>
+  <line class="st1" x1="958.52" y1="942.74" x2="1225.18" y2="676.08" data-f="c" data-t="14" data-p="0.8"/>
+  <line class="st1" x1="1377.82" y1="935.48" x2="1616.15" y2="697.15" data-f="c" data-t="15" data-p="1.6"/>
+  <line class="st6" x1="1046.98" y1="834.26" x2="1313.02" y2="568.23" data-f="c" data-t="16" data-p="2.4"/>
+  <circle class="st15" cx="1115.57" cy="885.1" r="13.16" data-d="y" data-t="13" data-p="0.7" style="transform-origin:center"/>
+  <circle class="st15" cx="1277.22" cy="680.65" r="21.1" data-d="y" data-t="14" data-p="1.4" style="transform-origin:center"/>
+  <circle class="st15" cx="1598.51" cy="581.44" r="14.91" data-d="y" data-t="15" data-p="2.1" style="transform-origin:center"/>
+  <circle class="st15" cx="1613.43" cy="835.25" r="7.96" data-d="y" data-t="16" data-p="2.8" style="transform-origin:center"/>
+  <circle class="st16" cx="1556.52" cy="857.4" r="5.64" data-d="y" data-t="17" data-p="3.5" style="transform-origin:center"/>
+  <circle class="st16" cx="1112.75" cy="622.11" r="5.64" data-d="y" data-t="18" data-p="4.2" style="transform-origin:center"/>
+  <circle class="st16" cx="1044.01" cy="885.1" r="13.16" data-d="y" data-t="19" data-p="4.9" style="transform-origin:center"/>
+  <circle class="st16" cx="1278.92" cy="551.1" r="3.99" data-d="y" data-t="20" data-p="5.6" style="transform-origin:center"/>
+  <polyline class="st6" points="949.4 835.25 1090.6 835.25 1090.6 851.78 949.4 851.78"/>
+  <polyline class="st6" points="1505.55 944.44 1505.55 807.75 1505.55 725.66 1486.41 725.66 1486.41 826.89 1486.41 944.44"/>
+  <path class="st1 nd" d="M1184.45,745.55c-25.55,0-46.26,20.71-46.26,46.26s20.71,46.26,46.26,46.26,46.26-20.71,46.26-46.26"/>
+  <path class="st6 nd" d="M948.4,614.63c57.93,2.57,104.1,50.33,104.1,108.9" style="transform-origin:-4.91px 108.90px"/>
+  <path class="st15 nd" d="M1749.4,645.69v159.96h-.09c-44.11,0-79.88-35.69-79.99-79.76v-.21c0-44.18,35.8-79.99,79.99-79.99h.09Z" style="transform-origin:79.99px 79.99px"/>
+  <path class="st1" d="M1749.4,610.21h-.09c-63.76,0-115.45,51.69-115.45,115.45v.21c.11,63.65,51.76,115.24,115.45,115.24h.09"/>
+  <path class="st16" d="M1749.4,693.38v69.57c-.63.04-1.25.05-1.88.05-19.24,0-34.82-15.59-34.82-34.82s15.59-34.82,34.82-34.82c.63,0,1.25,0,1.88.05v-.02h0Z"/>
+  <path class="st16 nd" d="M1253.03,944.44h-90.89c3.25-22.19,22.35-39.21,45.44-39.21s42.2,17.02,45.45,39.21h0Z"/>
+  <circle class="st16" cx="1396.25" cy="716.21" r="45.94" data-d="y" data-t="21" data-p="6.3" style="transform-origin:center"/>
+  <circle class="st1" cx="1396.25" cy="716.21" r="55.33" data-d="y" data-t="22" data-p="7.0" style="transform-origin:center"/>
+  <rect class="st16" x="1009.52" y="784.34" width="128.66" height="17.87"/>
+  <line class="st6" x1="1489.92" y1="622.54" x2="1302.57" y2="809.89" data-f="c" data-t="17" data-p="3.2"/>
+  <path class="st16" d="M949.4,798.83c38.94-3.03,69.6-35.59,69.6-75.3-.01-39.72-30.66-72.27-69.6-75.3v150.6Z"/>
+  <path class="st15" d="M974.67,725.89c0,15.54-10.79,28.56-25.27,31.99v-63.99c14.48,3.44,25.27,16.46,25.27,32Z"/>
+</svg>
