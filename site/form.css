@@ -235,7 +235,7 @@
   box-shadow: inset 0 0 0 1000px #fff5ea;
 }
 .lead-modal .direction-legend { width: 100%; text-align: left; font-size: 16px; line-height: 1.5; margin: 0 0 12px; padding: 0; }
-.lead-modal #formIntro, .lead-modal .direction-legend { text-transform: uppercase; letter-spacing: .025em; font-size: 14px; font-weight: 400; }
+.lead-modal #formIntro, .lead-modal .direction-legend { letter-spacing: .025em; font-size: 14px; font-weight: 400; }
 .lead-modal .direction-legend { color: var(--muted); }
 .lead-modal .pick-row {
   box-sizing: border-box; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -245,7 +245,7 @@
 .lead-modal .pick { margin-bottom: 8px; }
 .lead-modal #pickCap {
   min-height: 36px; margin: 6px 0 0; font-family: var(--brand-font);
-  font-size: 18px; font-weight: 400; line-height: 1.3; text-transform: lowercase;
+  font-size: 18px; font-weight: 400; line-height: 1.3;
   color: var(--muted);
 }
 .lead-modal .pk { width: auto; height: auto; min-width: 0; align-self: start; }
@@ -258,7 +258,7 @@
 .lead-modal .pk .choice-icon { flex: 0 0 60px; width: 60px; height: 60px; background: var(--c); border-radius: 50%; }
 .lead-modal .pk label[data-ico] .choice-icon img { height: 60px; width: auto; }
 .lead-modal .pk.actor-dual .choice-icon { background: linear-gradient(135deg,var(--c) 50%,var(--c2) 50%); }
-.lead-modal .choice-name { min-width: 0; font-family: var(--brand-font); font-size: 16px; font-weight: 400; line-height: 1.4; color: var(--muted); text-transform: lowercase; overflow-wrap: anywhere; text-align: center; }
+.lead-modal .choice-name { min-width: 0; font-family: var(--brand-font); font-size: 16px; font-weight: 400; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; text-align: center; }
 .lead-modal .pick.has .pk input:not(:checked)+label { opacity: 1; }
 .lead-modal .pk input:checked+label { box-shadow: none; }
 .lead-modal .pk input:checked+label .choice-icon { box-shadow: none; }
@@ -277,7 +277,7 @@
 .lead-modal .lead-call i { background: transparent; color: var(--ink); border-radius: 0; }
 .lead-modal .lead-call:hover { background: #fff5ea; color: var(--ink); }
 .lead-modal .lead-call:hover i { background: transparent; color: var(--ink); }
-.lead-modal .btn { font-weight: 400; text-transform: uppercase; }
+.lead-modal .btn { font-weight: 400; }
 .lead-modal .f input { font-family: var(--brand-font); font-size: 20px; line-height: 1.4; }
 .lead-modal .f input:focus,
 .lead-modal .f input:focus-visible {

@@ -33,14 +33,14 @@
     </div>
     <div class="sheet-body">
       <form id="leadForm">
-        <h2 id="leadTitle" tabindex="-1">давай<br><em>знакомиться.</em></h2>
+        <h2 id="leadTitle" tabindex="-1">Давай<br><em>знакомиться.</em></h2>
         <div class="fields" id="contactFields">
           <label class="f" id="fName"><span class="sr">Имя</span><input name="name" autocomplete="given-name" autocapitalize="off" placeholder="Имя" minlength="2" maxlength="80" required aria-describedby="nameError"><em class="err" id="nameError">Напиши имя: от 2 до 80 символов</em></label>
           <label class="f" id="fSurname"><span class="sr">Фамилия</span><input name="surname" autocomplete="family-name" autocapitalize="off" placeholder="Фамилия" minlength="2" maxlength="80" aria-describedby="surnameError"><em class="err" id="surnameError">Введи фамилию: от 2 до 80 символов</em></label>
           <label class="f" id="fPhone"><span class="sr">Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required aria-describedby="phoneError"><em class="err" id="phoneError">Проверь номер&nbsp;— нужно 11 цифр, начиная с 7 или 8</em></label>
         </div>
         <div class="lead-branch-label">
-          <label id="leadBranchLabel" for="leadBranchNative">ТВОЯ ТОЧКА</label>
+          <label id="leadBranchLabel" for="leadBranchNative">Твоя точка</label>
           <select id="leadBranchNative" name="branch" required><option value="">Выбери город</option><option value="troitsk">Троицк, ул. 3-ая Нововатутинская, 2</option><option value="kaluga">Калуга, ул. Ленина, 79</option></select>
           <div class="lead-branch-picker" hidden>
             <button id="leadBranchControl" class="lead-branch-control" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="leadBranchList" aria-labelledby="leadBranchLabel leadBranchValue" aria-required="true"><span id="leadBranchValue">Выбери город</span><svg class="lead-branch-chevron" viewBox="0 0 16 10" aria-hidden="true" focusable="false"><path d="M2 2 8 8 14 2"/></svg></button>
@@ -75,7 +75,7 @@
       <div class="done lead-success" id="done" hidden>
         <h2 id="doneText">Заявка <em>отправлена!</em></h2>
         <p class="success-followup">Скоро свяжемся с вами, чтобы договориться о первом уроке.</p>
-        <button class="success-confirm" type="button" data-lead-dismiss>ХОРОШО</button>
+        <button class="success-confirm" type="button" data-lead-dismiss>Хорошо</button>
       </div>
     </div>
   </div>

@@ -34,7 +34,7 @@ const formArt=(()=>{
     if(col[v]) sheet.dataset.dir=v; else delete sheet.dataset.dir;
     if(v==='actor' && advanceActor){sheet.dataset.actorColor=actorNextBlue?'blue':'orange';actorNextBlue=!actorNextBlue;}
     $('#chips').classList.toggle('has',!!col[v]);
-    $('#pickCap').textContent = col[v] ? directionLabels[v].toLocaleLowerCase('ru') : '';
+    $('#pickCap').textContent = col[v] ? directionLabels[v] : '';
     const title=$('#directionTitle'),reset=$('#directionReset');
     if(title) title.textContent=col[v]?directionLabels[v]:'Что тебе интересно?';
     if(reset) reset.hidden=!col[v];

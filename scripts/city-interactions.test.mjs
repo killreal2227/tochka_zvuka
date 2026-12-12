@@ -208,10 +208,10 @@ test('address link searches the selected branch and hides when no branch is sele
     assert.equal(s.branchCaption.hidden,true);
   }
 });
-test('selected direction caption is lowercase and clears without permanent helper text',async()=>{
+test('selected direction caption starts with a capital and clears without permanent helper text',async()=>{
   const s=formScene();s.form.elements.direction.value='vocal';
   await s.form.emit('change',{target:{name:'direction'}});
-  assert.equal(s.caption.textContent,'вокал');
+  assert.equal(s.caption.textContent,'Вокал');
   s.form.elements.direction.value='';await s.form.emit('change',{target:{name:'direction'}});
   assert.equal(s.caption.textContent,'');
 });
