@@ -136,7 +136,7 @@ def build():
         source = template
         source = re.sub(r'<header class="top".*?</header>', lambda _: read('troitsk-header.html'), source, count=1, flags=re.S)
         source = source.replace('{{nudge}}', read('troitsk-nudge.html'))
-        source = source.replace('{{footer}}', read('home-footer.html').replace('{{root}}', '../'))
+        source = source.replace('{{footer}}', read('home-footer.html').replace('{{root}}', '../').replace('{{from}}', slug))
         source = branch_directions(source)
         source = branch_environment(source)
         source = branch_how(source)
@@ -163,7 +163,7 @@ def build():
     symbols = re.findall(r'<svg width="0".*?</svg>', template, re.S)
     if len(symbols)>1:
         home_template = home_template.replace(logo, logo + '\n' + symbols[1], 1)
-    home_template = home_template.replace('{{footer}}', read('home-footer.html').replace('{{root}}', './'))
+    home_template = home_template.replace('{{footer}}', read('home-footer.html').replace('{{root}}', './').replace('{{from}}', 'home'))
     home = compose(home_template, './')
     write(SITE / 'index.html', home)
     combined = read('documents.html').replace('{{public_base_url}}', PUBLIC_BASE_URL)

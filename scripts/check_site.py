@@ -72,7 +72,7 @@ def check():
             assert 'data-brand-logo' in text
 
             assert 'филиал ' + ('Троицк' if slug == 'troitsk' else 'Калуга') in text
-            assert 'href="../documents/"' in text
+            assert f'href="../documents/?from={slug}"' in text
             assert 'id="leadForm"' in text and 'localStorage' not in text
             assert 'lessonNudge' in text and 'direction-player.js' in text
             assert 'name="consent"' not in text
@@ -88,7 +88,7 @@ def check():
     assert 'id="leadForm"' in home and 'id="leadModal"' in home
     assert 'name="consent"' not in home
     assert 'class="lead-consent"' in home
-    assert 'href="./documents/"' in home and 'href="./requisites/"' not in home
+    assert 'href="./documents/?from=home"' in home and 'href="./requisites/"' not in home
     requisites = (SITE/'documents/index.html').read_text(encoding='utf-8')
     assert '732595555858' in requisites and '326774600083329' in requisites
     assert 'href="tel:' not in requisites and 'href="mailto:' not in requisites

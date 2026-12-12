@@ -303,14 +303,20 @@ maskPhone(phone);
     if(typeof start==='number')field.setSelectionRange(start,end);
   }
 
-  // Printed materials share the standard form and keep distinct entry URLs.
-  if(standalone){
-    const policy=$('.lead-reassurance');
+  const policy=$('.lead-reassurance');
+  if(policy&&(standalone||pageCity)){
     const url=new URL(policy.href);
-    const code=location.search.slice(1);
-    url.searchParams.set('form',pageCity? pageCity+'-'+code : code);
+    const code=standalone?location.search.slice(1):'';
+    const formKey=[pageCity,code].filter(Boolean).join('-');
+    url.searchParams.set('form',formKey);
     policy.href=url.href;
     policy.removeAttribute('target');
-    open();
+    if(!standalone)policy.addEventListener('click',event=>{
+      if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      const current=new URL(location.href);
+      current.searchParams.set('open','1');
+      history.replaceState(history.state,'',current);
+    });
   }
+  if(standalone||(pageCity&&location.search?.includes('open=1')&&new URLSearchParams(location.search).get('open')==='1'))open();
 })();
