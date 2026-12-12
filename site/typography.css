@@ -34,19 +34,32 @@
   font-synthesis:none;
 }
 
-body.home-page .intro-copy #home-title,
 body[data-city] .hero h1 {
   font-size:var(--type-display);
   line-height:var(--leading-display);
   letter-spacing:-.04em;
 }
 
+body.home-page .intro-panel {
+  container-type:inline-size;
+  margin-block-start:clamp(24px,4.5svh,48px);
+}
+
+body.home-page .intro-copy #home-title {
+  font-size:min(var(--type-display),7.4cqi);
+  line-height:1.14;
+  letter-spacing:-.04em;
+  white-space:nowrap;
+}
+
+body.home-page #home-title > span {
+  color:var(--bord);
+}
+
 body[data-city] .hero h1 .ln:nth-child(3) {
   margin-top:.14em;
 }
 
-body.home-page .home-gateway .choice-heading h2,
-[data-scaled-phone] body.home-page .home-gateway .choice-heading h2,
 body[data-city] :is(#dirs,#env,#how,#join) .h2,
 body[data-city]:not(.measure-module-baseline) #join .h2,
 body[data-city] #how .step .n,
