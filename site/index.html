@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(/^\?(?:b1|l2|c3)$/.test(location.search))document.documentElement.setAttribute('data-print-lead','');</script>
 <script src="viewport-scale.js?v=9197d39adc"></script>
 <title>Stepoint — школа музыки в Троицке и Калуге</title>
 <meta name="description" content="Музыка, сцена и люди, с которыми хочется пробовать новое. Выбери школу в Троицке или Калуге.">
@@ -9,8 +10,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preload" href="fonts/Architexture-v2.ttf" as="font" type="font/ttf" crossorigin>
 <meta property="og:title" content="Stepoint — Твоя точка. Твоя музыка."><meta property="og:type" content="website"><meta property="og:url" content="https://tzvuka.ru/">
 <meta property="og:description" content="Музыка, сцена и твой город. Троицк · Калуга.">
-<link rel="stylesheet" href="experience.css?v=293cb0da31"><script src="lead-viewport.js?v=3dd3ecfc39" defer></script><script src="lead-config.js?v=4995ae54fa" defer></script><script src="lead-client.js?v=10a6b732a1" defer></script><script src="lead-form.js?v=0205437721" defer></script>
-<link rel="stylesheet" href="form.css?v=eceac48a2c">
+<link rel="stylesheet" href="experience.css?v=293cb0da31"><script src="lead-viewport.js?v=3dd3ecfc39" defer></script><script src="lead-config.js?v=4995ae54fa" defer></script><script src="lead-client.js?v=10a6b732a1" defer></script><script src="lead-form.js?v=f913bb851a" defer></script>
+<link rel="stylesheet" href="form.css?v=92da128fbc">
 <link rel="stylesheet" href="home.css?v=b3fc58de64"><script src="home-motion.js?v=96f51a7c89" defer></script>
 <script src="button-labels.js?v=831480a973" defer></script>
 <script src="home-branches.js?v=11941a7b28" defer></script>
@@ -188,5 +189,5 @@
 
 
 
-<script>if(location.hash==='#kaluga'||location.hash==='#troitsk')location.replace(location.hash.slice(1)+'/'+location.search);</script>
+<script>if(!document.documentElement.hasAttribute('data-print-lead')&&(location.hash==='#kaluga'||location.hash==='#troitsk'))location.replace(location.hash.slice(1)+'/'+location.search);</script>
 </body></html>

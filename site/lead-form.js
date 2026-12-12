@@ -3,6 +3,7 @@
   'use strict';
   const modal=document.getElementById('leadModal');
   if(!modal)return;
+  const standalone=document.documentElement?.hasAttribute('data-print-lead')??false;
   const sheet=modal.querySelector('.lead-sheet'),form=document.getElementById('leadForm'),status=document.getElementById('leadStatus');
   const success=modal.querySelector('.lead-success'),button=form.querySelector('.lead-submit'),phone=form.elements.phone;
   const $=(selector,root=modal)=>root.querySelector(selector),$$=(selector,root=modal)=>[...root.querySelectorAll(selector)];
@@ -150,7 +151,7 @@ const formArt=(()=>{
     modal.classList.remove('is-success');form.hidden=false;success.hidden=true;sheet.setAttribute('aria-labelledby','leadTitle');status.textContent='';
     modal.hidden=false;modal.classList.remove('open');void sheet.offsetWidth;modal.classList.add('open');modal.setAttribute('aria-hidden','false');formArt.tint(true);formArt.start();sheet.focus({preventScroll:true});syncBranch();document.dispatchEvent(new CustomEvent('tz:lead-open'));
   }
-  function close(){if(sending)return;branchPicker.close();formArt.stop();modal.classList.remove('open');modal.setAttribute('aria-hidden','true');modal.hidden=true;lastFocus?.focus({preventScroll:true});document.dispatchEvent(new CustomEvent('tz:lead-close'));}
+  function close(){if(sending||standalone)return;branchPicker.close();formArt.stop();modal.classList.remove('open');modal.setAttribute('aria-hidden','true');modal.hidden=true;lastFocus?.focus({preventScroll:true});document.dispatchEvent(new CustomEvent('tz:lead-close'));}
   document.querySelectorAll('.openForm').forEach(el=>el.addEventListener('click',()=>open()));
   /* Preview and signup are separate actions on touch screens. */
   document.querySelectorAll('.card[data-dir]').forEach(el=>el.addEventListener('click',event=>{
@@ -303,5 +304,5 @@ maskPhone(phone);
   }
 
   // Printed materials share the standard form and keep distinct entry URLs.
-  if(['?b1','?l2','?c3'].includes(location.search)&&document.body.classList.contains('home-page'))open();
+  if(standalone)open();
 })();

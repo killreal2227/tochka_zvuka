@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(/^\?(?:b1|l2|c3)$/.test(location.search))document.documentElement.setAttribute('data-print-lead','');</script>
 <script src="viewport-scale.js"></script>
 <title>Stepoint — школа музыки в Троицке и Калуге</title>
 <meta name="description" content="Музыка, сцена и люди, с которыми хочется пробовать новое. Выбери школу в Троицке или Калуге.">
@@ -54,5 +55,5 @@
 {{dialog}}
 
 
-<script>if(location.hash==='#kaluga'||location.hash==='#troitsk')location.replace(location.hash.slice(1)+'/'+location.search);</script>
+<script>if(!document.documentElement.hasAttribute('data-print-lead')&&(location.hash==='#kaluga'||location.hash==='#troitsk'))location.replace(location.hash.slice(1)+'/'+location.search);</script>
 </body></html>
